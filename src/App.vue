@@ -3,6 +3,10 @@
 import Header from './components/Header.vue';
 import Nav from './views/Nav.vue';
 import Footer from './components/Footer.vue';
+import Menu from './meals and drinks/Menu.vue';
+
+
+
 
 
 
@@ -11,9 +15,10 @@ import Footer from './components/Footer.vue';
 <template>
 
   <Header />
+  <Menu />
   <Nav />
-
-
+  
+  
   <Footer />
   
 

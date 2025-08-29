@@ -1,12 +1,12 @@
 import { createRouter, createWebHistory } from 'vue-router';
-import LandingPage from '../layout/LandingPage.vue';
+import Landing from '../layout/Landing.vue';
 import About from '../views/About.vue';
 import Contact from '../views/Contact.vue';
 import Services from '../views/Services.vue';
 
 
 const routes = [
-   { path: '/', component: LandingPage },      // Home route
+   { path: '/', component: Landing },      // Home route
    { path: '/about', component: About },  // About route
    { path: '/services', component: Services},
    { path: '/contact', component: Contact}

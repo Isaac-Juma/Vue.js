@@ -1,57 +1,58 @@
 <template>
+  <div class="landing-page m-10 grid grid-cols-4 grid-rows-2 gap-10 bg-gray-600 text-center">
+    <div
+      v-for="(brand, idx) in brands"
+      :key="idx"
+      class="bg-gray-500 p-6 rounded-lg shadow-lg text-center">
 
-    <div class="landing-page m-10
-        grid grid-cols-4 grid-rows-2 gap-10
-        bg-gradient-to-r from-white to-blue-500">
-    
-        <div class="grid-cols-1 bg-amber-300 p-6 rounded-lg shadow-lg">
-            <h1> col 1</h1>
-            <p> helloe </p>
-            <p> heoo </p>
-            <p> ooooo </p>
-            <img src="../assets//vue.svg">
-        </div>
+      <h2>Col {{ idx + 1 }}</h2>
 
-        <div class="grid-col-2 bg-pink-500">
-            <h2 >col 2</h2>
-            <img src="../assets/logo2.jpg">
-        </div>
+      <img :src="brand.img" :alt="brand.name" class="mx-auto mb-2" />
 
-        <div class="grid-col-3 bg-red-400">
-            <h3>Col 3</h3>
-            <img src="../assets/logo.jpg">
-        </div>
+      <p>{{ brand.name }}</p>
 
-        <div class="bg-blue-500 grid-cols-4">
-            <h3>col 4</h3>
-            <img src="../assets/logo2.jpg">
-        </div>
+      <p>ksh {{ prices [idx] }}</p>
 
-        <div class="bg-red-600">
-            <h4>Col 5</h4>
-            <img src="../assets/logo.jpg">
-        </div>
+       <button class="bg-green-500 text-2xl w-20 h-10 rounded-4xl"
+        :class="{car: iscar}">Order
+      </button>
 
-        <div class="bg-orange-500">
-            <h5> Col 6</h5>
-            <img src="../assets//logo2.jpg">
-        </div>
-
-        <div class="bg-white">
-            <h6>Col 7</h6>
-            <img src="../assets//logo2.jpg" alt="logo">
-        </div>
-
-        <div class="bg-black text-white">
-            <h6>Col 8</h6>
-            <img src="../assets/vue.svg">
-        </div>
-   </div>
+    </div>
+  </div>
 </template>
 
 <script setup>
-const landingPage = document.getElementsByClassName('landing-page');
-landingPage.item 
-console.log(landingPage)
+import { ref } from 'vue'
+
+// using Vite, So import images for correct path resolution:
+
+import food from '../assets/foods/food.jpg'
+import food1 from '../assets/foods/food1.jpg'
+import food2 from '../assets/foods/food2.jpg'
+import food3 from '../assets/foods/food3.jpg'
+import food4 from '../assets/foods/food4.jpg'
+import food5 from '../assets/foods/food5.jpg'
+import food6 from '../assets/foods/food6.jpg'
+import food7 from '../assets/foods/food7.jpg'
+import MyBox from '../components/My-box.vue';
+
+const brands = ref([
+  { name: 'Rice + Meat', img: food , price: 300},
+  { name: 'Pilau + Rinced Meat', img: food1 },
+  { name: 'Rice + Beans Plain', img: food2 },
+  { name: 'Rice + Roasted Chieken', img: food3 },
+  { name: 'Pilau + Matumbo', img: food4 },
+  { name: 'Brand 6', img: food5 },
+  { name: 'Brand 7', img: food6 },
+  { name: 'Brand 8', img: food7 },
+])
+
+const iscar = true;
+const prices = ref([
+    250, 300, 450, 500, 150, 200, 350,400
+])
+prices.value.sort((a, b)=> a-b);
+
+//sort my array from smallest price to highest
 
 </script>
